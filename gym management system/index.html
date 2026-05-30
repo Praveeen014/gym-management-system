@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PULSE • Gym Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap');
+        
+        :root {
+            --accent: #00ff9d;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(16px);
+        }
+
+        .neon-text {
+            text-shadow: 0 0 15px var(--accent);
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #0a0a0a 0%, #111827 100%);
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 25px 50px -12px rgb(0 255 157 / 0.15);
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-emerald-500 rounded-2xl flex items-center justify-center text-3xl shadow-lg shadow-emerald-500/50">
+                    💪
+                </div>
+                <span class="heading-font text-3xl font-bold tracking-tighter">PULSE</span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#classes" class="hover:text-emerald-400">Classes</a>
+                <a href="#membership" class="hover:text-emerald-400">Membership</a>
+                <a href="#trainers" class="hover:text-emerald-400">Trainers</a>
+                <a href="#progress" class="hover:text-emerald-400">Progress</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button onclick="toggleTheme()" class="w-10 h-10 flex items-center justify-center hover:bg-white/10 rounded-xl">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button onclick="showLogin()" 
+                        class="px-6 py-3 text-sm font-medium border border-white/30 hover:border-emerald-400 rounded-2xl">
+                    Login
+                </button>
+                <button onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})"
+                        class="bg-emerald-500 hover:bg-emerald-600 text-black font-semibold px-6 py-3 rounded-2xl flex items-center gap-2">
+                    Join Now
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-bg min-h-screen flex items-center relative">
+        <div class="max-w-7xl mx-auto px-6 pt-32 pb-20">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <h1 class="heading-font text-6xl md:text-7xl font-bold leading-none tracking-tighter">
+                        YOUR STRONGEST<br>VERSION STARTS<br>HERE
+                    </h1>
+                    <p class="text-xl text-zinc-400 max-w-lg">
+                        Modern gym management system. Book classes, track progress, and achieve your fitness goals with ease.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})" 
+                                class="px-8 py-5 bg-emerald-500 text-black font-semibold rounded-3xl text-lg hover:scale-105">
+                            Book a Class
+                        </button>
+                        <button onclick="document.getElementById('membership').scrollIntoView({behavior:'smooth'})"
+                                class="px-8 py-5 border border-white/40 hover:border-white rounded-3xl text-lg">
+                            View Plans
+                        </button>
+                    </div>
+
+                    <div class="flex gap-10 pt-6">
+                        <div>
+                            <div class="text-4xl font-bold text-emerald-400">12k+</div>
+                            <div class="text-sm text-zinc-400">Active Members</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold text-emerald-400">248</div>
+                            <div class="text-sm text-zinc-400">Classes Weekly</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual -->
+                <div class="hidden md:flex justify-center">
+                    <div class="relative">
+                        <div class="w-80 h-80 bg-gradient-to-br from-emerald-400 to-cyan-400 rounded-full flex items-center justify-center text-9xl shadow-2xl shadow-emerald-500/50 animate-pulse">
+                            🏋️
+                        </div>
+                        <div class="absolute -inset-6 border border-emerald-400/30 rounded-full animate-ping"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="py-20 bg-black/40">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="heading-font text-5xl font-bold">Everything You Need</h2>
+                <p class="text-zinc-400 mt-3">Powerful tools for members and gym owners</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass p-8 rounded-3xl card-hover">
+                    <i class="fa-solid fa-calendar text-5xl text-emerald-400 mb-6"></i>
+                    <h3 class="text-2xl font-semibold mb-3">Class Booking</h3>
+                    <p class="text-zinc-400">Book yoga, HIIT, strength, and cycling classes instantly.</p>
+                </div>
+                <div class="glass p-8 rounded-3xl card-hover">
+                    <i class="fa-solid fa-dumbbell text-5xl text-emerald-400 mb-6"></i>
+                    <h3 class="text-2xl font-semibold mb-3">Workout Tracker</h3>
+                    <p class="text-zinc-400">Log exercises, track PRs, and monitor your progress.</p>
+                </div>
+                <div class="glass p-8 rounded-3xl card-hover">
+                    <i class="fa-solid fa-user-tie text-5xl text-emerald-400 mb-6"></i>
+                    <h3 class="text-2xl font-semibold mb-3">Personal Trainers</h3>
+                    <p class="text-zinc-400">Book 1-on-1 sessions with certified trainers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOKING SECTION -->
+    <section id="book" class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div class="glass rounded-3xl p-10">
+                    <h2 class="text-4xl font-bold mb-8">Book Your Session</h2>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm mb-2 text-zinc-400">Class Type</label>
+                            <div class="grid grid-cols-3 gap-4">
+                                <div onclick="selectClass(this)" class="class-card glass border border-transparent p-4 rounded-2xl text-center cursor-pointer hover:border-emerald-400">
+                                    HIIT
+                                </div>
+                                <div onclick="selectClass(this)" class="class-card glass border border-transparent p-4 rounded-2xl text-center cursor-pointer hover:border-emerald-400">
+                                    Yoga
+                                </div>
+                                <div onclick="selectClass(this)" class="class-card glass border border-emerald-400 bg-emerald-500/10 p-4 rounded-2xl text-center cursor-pointer">
+                                    Strength
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm mb-2 text-zinc-400">Date</label>
+                                <input type="date" value="2026-05-15" class="w-full bg-zinc-900 border border-white/20 rounded-2xl px-6 py-5">
+                            </div>
+                            <div>
+                                <label class="block text-sm mb-2 text-zinc-400">Time</label>
+                                <select class="w-full bg-zinc-900 border border-white/20 rounded-2xl px-6 py-5">
+                                    <option>07:00 AM</option>
+                                    <option selected>08:30 AM</option>
+                                    <option>05:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button onclick="bookClass()" 
+                                class="w-full py-6 bg-emerald-500 hover:bg-emerald-600 text-black font-bold text-xl rounded-3xl">
+                            CONFIRM BOOKING
+                        </button>
+                    </div>
+                </div>
+
+                <div class="space-y-8">
+                    <div class="glass p-8 rounded-3xl">
+                        <h3 class="font-semibold text-2xl mb-6">Today's Popular Classes</h3>
+                        <div class="space-y-6">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-medium">Morning Strength</div>
+                                    <div class="text-sm text-zinc-400">7:00 AM • Trainer Alex</div>
+                                </div>
+                                <span class="text-emerald-400 text-sm">12/20 spots</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="font-medium">HIIT Burn</div>
+                                    <div class="text-sm text-zinc-400">6:00 PM • Trainer Mia</div>
+                                </div>
+                                <span class="text-amber-400 text-sm">8/20 spots</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEMBERSHIP -->
+    <section id="membership" class="py-20 bg-zinc-900">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="heading-font text-5xl font-bold mb-4">Choose Your Plan</h2>
+            <p class="text-zinc-400 mb-12">Flexible memberships for every goal</p>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <div class="glass rounded-3xl p-8">
+                    <h3 class="text-xl font-medium">Basic</h3>
+                    <div class="text-5xl font-bold my-6">$29<span class="text-base font-normal">/mo</span></div>
+                    <ul class="space-y-4 text-left">
+                        <li>✅ 24/7 Access</li>
+                        <li>✅ Cardio & Weights</li>
+                        <li>✅ 2 Guest Passes/mo</li>
+                    </ul>
+                    <button class="mt-10 w-full py-4 border border-white/30 rounded-2xl">Get Basic</button>
+                </div>
+
+                <div class="glass rounded-3xl p-8 border-2 border-emerald-400 relative scale-105">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-emerald-500 text-black px-6 py-1 rounded-3xl text-sm font-bold">BEST VALUE</div>
+                    <h3 class="text-xl font-medium text-emerald-400">Premium</h3>
+                    <div class="text-5xl font-bold my-6">$69<span class="text-base font-normal">/mo</span></div>
+                    <ul class="space-y-4 text-left">
+                        <li>✅ All Basic Features</li>
+                        <li>✅ Unlimited Classes</li>
+                        <li>✅ Personal Trainer (2/mo)</li>
+                        <li>✅ Sauna & Recovery</li>
+                    </ul>
+                    <button onclick="alert('🎉 Premium plan selected! Welcome to PULSE.')" 
+                            class="mt-10 w-full py-4 bg-emerald-500 text-black font-bold rounded-2xl">Start Free Trial</button>
+                </div>
+
+                <div class="glass rounded-3xl p-8">
+                    <h3 class="text-xl font-medium">Elite</h3>
+                    <div class="text-5xl font-bold my-6">$119<span class="text-base font-normal">/mo</span></div>
+                    <ul class="space-y-4 text-left">
+                        <li>✅ All Premium Features</li>
+                        <li>✅ Unlimited PT Sessions</li>
+                        <li>✅ Nutrition Coaching</li>
+                        <li>✅ VIP Locker</li>
+                    </ul>
+                    <button class="mt-10 w-full py-4 border border-white/30 rounded-2xl">Go Elite</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-16 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 text-center text-zinc-400">
+            <div class="flex items-center justify-center gap-3 mb-6">
+                <span class="text-3xl">💪</span>
+                <span class="heading-font text-3xl font-bold text-white">PULSE</span>
+            </div>
+            <p>&copy; 2026 PULSE Fitness. Modern Gym Management System.</p>
+        </div>
+    </footer>
+
+    <script>
+        function selectClass(el) {
+            document.querySelectorAll('.class-card').forEach(card => {
+                card.classList.remove('border-emerald-400', 'bg-emerald-500/10');
+            });
+            el.classList.add('border-emerald-400', 'bg-emerald-500/10');
+        }
+
+        function bookClass() {
+            alert("✅ Booking Confirmed!\n\nStrength Training • 8:30 AM Tomorrow");
+        }
+
+        function showLogin() {
+            alert("Demo Login\nEmail: demo@pulse.com\nPassword: 123456");
+        }
+
+        function toggleTheme() {
+            alert("🌙 Dark Mode Active (Light mode coming soon)");
+        }
+
+        // Tailwind ready
+        console.log("%cPULSE Gym Management System Loaded 💪", "color:#00ff9d; font-size:14px");
+    </script>
+</body>
+</html>
